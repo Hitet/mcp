@@ -1,0 +1,1494 @@
+{
+  "tools": [
+    {
+      "name": "add_form_questions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "Question id or exact title to add them after; defaults to the end"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "Form id, its Hitet link or its public link"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "image",
+                      "pdf",
+                      "document",
+                      "spreadsheet",
+                      "presentation"
+                    ]
+                  },
+                  "description": "file: the kinds of file it takes (every kind when not given)"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "grid: the columns"
+                },
+                "default": {
+                  "type": "string",
+                  "description": "hidden: the value kept when the link gives none (one line)"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Help text under the title"
+                },
+                "max": {
+                  "type": "number",
+                  "description": "short, long: most characters; number: highest value; checkboxes: most picks; scale: last point, 2 to 10 (default 5); rating: stars, 3 to 10 (default 5)"
+                },
+                "max_files": {
+                  "type": "number",
+                  "description": "file: most files in one answer (default 1)"
+                },
+                "max_label": {
+                  "type": "string",
+                  "description": "scale: words under the last point"
+                },
+                "max_size": {
+                  "type": "number",
+                  "description": "file: largest file in MB (default 10)"
+                },
+                "min": {
+                  "type": "number",
+                  "description": "short, long: fewest characters; number: lowest value; checkboxes: fewest picks; scale: first point, 0 or 1 (default 1)"
+                },
+                "min_label": {
+                  "type": "string",
+                  "description": "scale: words under the first point"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "hidden: the link parameter that fills it (a letter, then letters, digits, _ . or -, up to 40), such as utm_source; empty for its id. Never put personal details in links"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "choice, checkboxes, dropdown: the answers to pick from"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "choice, checkboxes: also offer \"Other\" with a box for their own answer"
+                },
+                "placeholder": {
+                  "type": "string",
+                  "description": "Hint shown in an empty answer box"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "grid: the rows, each answered with one column"
+                },
+                "show_if": {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "is",
+                        "is_not",
+                        "contains",
+                        "not_contains",
+                        "answered",
+                        "empty",
+                        "gt",
+                        "lt"
+                      ],
+                      "description": "is (the default with a value), is_not, contains, not_contains, answered (the default without a value), empty, gt (more than), lt (less than)"
+                    },
+                    "question": {
+                      "type": "string",
+                      "description": "Id or exact title of an earlier question"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "The text of an option of a choice question, or the text, number, date (YYYY-MM-DD) or time (HH:MM) to compare with"
+                    }
+                  },
+                  "required": [
+                    "question"
+                  ],
+                  "description": "Show this question (or this whole section) only when the answer to an earlier question matches"
+                },
+                "shuffle": {
+                  "type": "boolean",
+                  "description": "choice, checkboxes, dropdown: show the options in a random order"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The question; for a section or text item, its heading"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "short",
+                    "long",
+                    "choice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "rating",
+                    "grid",
+                    "date",
+                    "time",
+                    "number",
+                    "email",
+                    "phone",
+                    "url",
+                    "file",
+                    "hidden",
+                    "section",
+                    "text"
+                  ],
+                  "description": "short: one line of text; long: a paragraph; choice: pick one; checkboxes: pick any; dropdown: pick one from a menu; scale: a linear scale such as 1 to 5; rating: stars; grid: one choice per row; date; time; number; email; phone; url: a link; file: people upload files (on Pro and Team when plans apply; see accept, max_files, max_size); hidden: never shown, filled from the form's link (?name=value, such as utm_source) or its default; section: starts a new page with this heading; text: a heading and description with nothing to answer"
+                }
+              },
+              "required": [
+                "title",
+                "type"
+              ]
+            }
+          }
+        },
+        "required": [
+          "form_id",
+          "questions"
+        ]
+      }
+    },
+    {
+      "name": "add_kanban_cards",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "checklist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "due": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD or YYYY-MM-DDTHH:MM"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names (new names make new labels) or colours: green, yellow, orange, red, purple, blue, sky, lime, pink, gray"
+                },
+                "list": {
+                  "type": "string",
+                  "description": "List title or id; defaults to the first list"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "\"me\", or usernames or names of people who can open the board"
+                },
+                "start": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ]
+            }
+          },
+          "kanban_id": {
+            "type": "string",
+            "description": "Kanban board id or its Hitet link"
+          }
+        },
+        "required": [
+          "cards",
+          "kanban_id"
+        ]
+      }
+    },
+    {
+      "name": "add_to_board",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_id": {
+            "type": "string",
+            "description": "Board id or its Hitet link"
+          },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            },
+            "description": "Arrows between objects: use your keys from objects, or ids of objects already on the board"
+          },
+          "flowchart": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "TB",
+                  "LR"
+                ],
+                "description": "Top to bottom (default) or left to right"
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                }
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Your own key for this step, used by edges"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "process",
+                        "decision",
+                        "start",
+                        "end",
+                        "data",
+                        "database",
+                        "note"
+                      ],
+                      "description": "Defaults to process"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "nodes"
+            ],
+            "description": "A flowchart, laid out automatically"
+          },
+          "mindmap": {
+            "type": "string",
+            "description": "A mind map as an indented outline: the first line is the centre, then \"- \" items indented two spaces per level"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fill": {
+                  "type": "string",
+                  "description": "Hex colour like #ffeb9c"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Your own key, used by connectors"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "pill",
+                    "circle",
+                    "diamond",
+                    "triangle",
+                    "hexagon",
+                    "parallelogram",
+                    "cylinder",
+                    "star",
+                    "cloud",
+                    "sticky",
+                    "text",
+                    "card",
+                    "section"
+                  ]
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "description": "Individual objects. Without x and y they are placed in a row."
+          },
+          "stickies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "yellow",
+                    "pink",
+                    "green",
+                    "blue",
+                    "purple",
+                    "orange"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "description": "Sticky notes placed in a grid"
+          }
+        },
+        "required": [
+          "board_id"
+        ]
+      }
+    },
+    {
+      "name": "add_to_mindmap",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mindmap_id": {
+            "type": "string",
+            "description": "Mind map id or its Hitet link"
+          },
+          "outline": {
+            "type": "string",
+            "description": "One topic per line; indent two spaces per level"
+          },
+          "under": {
+            "type": "string",
+            "description": "Topic id or exact text; defaults to the central topic"
+          }
+        },
+        "required": [
+          "mindmap_id",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "append_to_doc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "Doc id or its Hitet link"
+          },
+          "markdown": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "markdown"
+        ]
+      }
+    },
+    {
+      "name": "create_board",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connectors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            },
+            "description": "Arrows between objects: use your keys from objects, or ids of objects already on the board"
+          },
+          "flowchart": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "TB",
+                  "LR"
+                ],
+                "description": "Top to bottom (default) or left to right"
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                }
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Your own key for this step, used by edges"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": [
+                        "process",
+                        "decision",
+                        "start",
+                        "end",
+                        "data",
+                        "database",
+                        "note"
+                      ],
+                      "description": "Defaults to process"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "nodes"
+            ],
+            "description": "A flowchart, laid out automatically"
+          },
+          "mindmap": {
+            "type": "string",
+            "description": "A mind map as an indented outline: the first line is the centre, then \"- \" items indented two spaces per level"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fill": {
+                  "type": "string",
+                  "description": "Hex colour like #ffeb9c"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Your own key, used by connectors"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "rounded",
+                    "pill",
+                    "circle",
+                    "diamond",
+                    "triangle",
+                    "hexagon",
+                    "parallelogram",
+                    "cylinder",
+                    "star",
+                    "cloud",
+                    "sticky",
+                    "text",
+                    "card",
+                    "section"
+                  ]
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "description": "Individual objects. Without x and y they are placed in a row."
+          },
+          "stickies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "yellow",
+                    "pink",
+                    "green",
+                    "blue",
+                    "purple",
+                    "orange"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "description": "Sticky notes placed in a grid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Defaults to the personal workspace"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_doc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Defaults to the personal workspace"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_form",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Shown under the title on the form"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "Make the public link so people can answer (default false: publish later with update_form)"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "image",
+                      "pdf",
+                      "document",
+                      "spreadsheet",
+                      "presentation"
+                    ]
+                  },
+                  "description": "file: the kinds of file it takes (every kind when not given)"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "grid: the columns"
+                },
+                "default": {
+                  "type": "string",
+                  "description": "hidden: the value kept when the link gives none (one line)"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Help text under the title"
+                },
+                "max": {
+                  "type": "number",
+                  "description": "short, long: most characters; number: highest value; checkboxes: most picks; scale: last point, 2 to 10 (default 5); rating: stars, 3 to 10 (default 5)"
+                },
+                "max_files": {
+                  "type": "number",
+                  "description": "file: most files in one answer (default 1)"
+                },
+                "max_label": {
+                  "type": "string",
+                  "description": "scale: words under the last point"
+                },
+                "max_size": {
+                  "type": "number",
+                  "description": "file: largest file in MB (default 10)"
+                },
+                "min": {
+                  "type": "number",
+                  "description": "short, long: fewest characters; number: lowest value; checkboxes: fewest picks; scale: first point, 0 or 1 (default 1)"
+                },
+                "min_label": {
+                  "type": "string",
+                  "description": "scale: words under the first point"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "hidden: the link parameter that fills it (a letter, then letters, digits, _ . or -, up to 40), such as utm_source; empty for its id. Never put personal details in links"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "choice, checkboxes, dropdown: the answers to pick from"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "choice, checkboxes: also offer \"Other\" with a box for their own answer"
+                },
+                "placeholder": {
+                  "type": "string",
+                  "description": "Hint shown in an empty answer box"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "grid: the rows, each answered with one column"
+                },
+                "show_if": {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "is",
+                        "is_not",
+                        "contains",
+                        "not_contains",
+                        "answered",
+                        "empty",
+                        "gt",
+                        "lt"
+                      ],
+                      "description": "is (the default with a value), is_not, contains, not_contains, answered (the default without a value), empty, gt (more than), lt (less than)"
+                    },
+                    "question": {
+                      "type": "string",
+                      "description": "Id or exact title of an earlier question"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "The text of an option of a choice question, or the text, number, date (YYYY-MM-DD) or time (HH:MM) to compare with"
+                    }
+                  },
+                  "required": [
+                    "question"
+                  ],
+                  "description": "Show this question (or this whole section) only when the answer to an earlier question matches"
+                },
+                "shuffle": {
+                  "type": "boolean",
+                  "description": "choice, checkboxes, dropdown: show the options in a random order"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The question; for a section or text item, its heading"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "short",
+                    "long",
+                    "choice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "rating",
+                    "grid",
+                    "date",
+                    "time",
+                    "number",
+                    "email",
+                    "phone",
+                    "url",
+                    "file",
+                    "hidden",
+                    "section",
+                    "text"
+                  ],
+                  "description": "short: one line of text; long: a paragraph; choice: pick one; checkboxes: pick any; dropdown: pick one from a menu; scale: a linear scale such as 1 to 5; rating: stars; grid: one choice per row; date; time; number; email; phone; url: a link; file: people upload files (on Pro and Team when plans apply; see accept, max_files, max_size); hidden: never shown, filled from the form's link (?name=value, such as utm_source) or its default; section: starts a new page with this heading; text: a heading and description with nothing to answer"
+                }
+              },
+              "required": [
+                "title",
+                "type"
+              ]
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Defaults to the personal workspace"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_kanban",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cards": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "checklist": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "done": {
+                        "type": "boolean"
+                      },
+                      "due": {
+                        "type": "string",
+                        "description": "YYYY-MM-DD or YYYY-MM-DDTHH:MM"
+                      },
+                      "labels": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Label names (new names make new labels) or colours: green, yellow, orange, red, purple, blue, sky, lime, pink, gray"
+                      },
+                      "members": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "\"me\", or usernames or names of people who can open the board"
+                      },
+                      "start": {
+                        "type": "string",
+                        "description": "YYYY-MM-DD"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  }
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ]
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Defaults to the personal workspace"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_mindmap",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layout": {
+            "type": "string",
+            "enum": [
+              "map",
+              "right",
+              "left",
+              "down"
+            ],
+            "description": "map: branches on both sides (default); right, left or down"
+          },
+          "outline": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "Defaults to the central topic"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "Defaults to the personal workspace"
+          }
+        },
+        "required": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "export_form_responses",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_id": {
+            "type": "string",
+            "description": "to board: add the notes to this board (id or Hitet link), right of what it holds; defaults to a new board"
+          },
+          "doc_id": {
+            "type": "string",
+            "description": "to doc: rewrite this doc (id or Hitet link), such as the report doc get_file lists for the form; defaults to a new doc"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "Form id, its Hitet link or its public link"
+          },
+          "from": {
+            "type": "number",
+            "description": "to kanban: start at this response number (default 1). One call adds at most 500 cards."
+          },
+          "insights": {
+            "type": "boolean",
+            "description": "to doc: add themes, mood and suggestions found by AI (needs 3 responses)"
+          },
+          "kanban_id": {
+            "type": "string",
+            "description": "to kanban: kanban board id or its Hitet link"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "responses",
+              "questions"
+            ],
+            "description": "to board: responses (default) puts a sticky note per response in a grid; questions puts a column per question, with a note per written answer and the choices counted"
+          },
+          "list": {
+            "type": "string",
+            "description": "to kanban: list title or id; defaults to the first list"
+          },
+          "title_question": {
+            "type": "string",
+            "description": "to kanban: question (id or exact title) whose answer titles each card; defaults to the first short answer, else \"Response #n\""
+          },
+          "to": {
+            "type": "string",
+            "enum": [
+              "kanban",
+              "board",
+              "doc"
+            ],
+            "description": "kanban: a card per response; board: sticky notes; doc: a report"
+          }
+        },
+        "required": [
+          "form_id",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "get_file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "File id or its Hitet link"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "get_form_responses",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "number",
+            "description": "Only responses numbered higher than this"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "Form id, its Hitet link or its public link"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Defaults to 50"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "A summary per question instead of single responses"
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "list_recent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "board",
+              "doc",
+              "mindmap",
+              "kanban",
+              "form"
+            ]
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_workspaces",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "board",
+              "doc",
+              "mindmap",
+              "kanban",
+              "form"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "update_form",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Shown under the title; empty to remove it"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "Form id, its Hitet link or its public link"
+          },
+          "form_title": {
+            "type": "string",
+            "description": "The title people see on the form; empty to show the file name"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "true makes the public link so people can answer; false takes the form down"
+          },
+          "reset_link": {
+            "type": "boolean",
+            "description": "Give the form a new public link: the old one stops working"
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "accepting": {
+                "type": "boolean",
+                "description": "false stops taking responses"
+              },
+              "allow_another": {
+                "type": "boolean",
+                "description": "Offer to submit another response"
+              },
+              "close_at": {
+                "type": "string",
+                "description": "Stop taking responses at this moment, ISO 8601 such as 2026-06-30T18:00:00Z (UTC when no zone is given); empty for never"
+              },
+              "closed_message": {
+                "type": "string",
+                "description": "Shown when the form is not taking responses"
+              },
+              "collect_email": {
+                "type": "boolean",
+                "description": "Ask each person for their email address"
+              },
+              "color": {
+                "type": "string",
+                "description": "Accent colour: green, yellow, orange, red, purple, blue, sky, lime, pink, gray; empty for the default"
+              },
+              "confirmation": {
+                "type": "string",
+                "description": "Shown after someone submits"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Stop after this many responses; 0 for no limit"
+              },
+              "notify": {
+                "type": "boolean",
+                "description": "Tell the owner about new responses (on by default)"
+              },
+              "once_per_browser": {
+                "type": "boolean",
+                "description": "Take one response per browser"
+              },
+              "progress": {
+                "type": "boolean",
+                "description": "Show a progress bar on forms with sections"
+              },
+              "redirect": {
+                "type": "string",
+                "description": "A secure web page (https://) people go to after submitting instead of the confirmation; empty for the confirmation"
+              },
+              "send_copy": {
+                "type": "boolean",
+                "description": "Let people ask for a copy of their answers by email (needs collect_email or an email question)"
+              },
+              "submit_label": {
+                "type": "string",
+                "description": "Text of the submit button (40 characters at most)"
+              }
+            }
+          },
+          "title": {
+            "type": "string",
+            "description": "The file name"
+          }
+        },
+        "required": [
+          "form_id"
+        ]
+      }
+    },
+    {
+      "name": "update_form_question",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accept": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "image",
+                "pdf",
+                "document",
+                "spreadsheet",
+                "presentation"
+              ]
+            },
+            "description": "file: the kinds of file it takes (every kind when not given)"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "grid: the columns"
+          },
+          "default": {
+            "type": "string",
+            "description": "hidden: the value kept when the link gives none (one line)"
+          },
+          "delete": {
+            "type": "boolean",
+            "description": "Delete the question"
+          },
+          "description": {
+            "type": "string",
+            "description": "Help text under the title"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "Form id, its Hitet link or its public link"
+          },
+          "max": {
+            "type": "number",
+            "description": "short, long: most characters; number: highest value; checkboxes: most picks; scale: last point, 2 to 10 (default 5); rating: stars, 3 to 10 (default 5)"
+          },
+          "max_files": {
+            "type": "number",
+            "description": "file: most files in one answer (default 1)"
+          },
+          "max_label": {
+            "type": "string",
+            "description": "scale: words under the last point"
+          },
+          "max_size": {
+            "type": "number",
+            "description": "file: largest file in MB (default 10)"
+          },
+          "min": {
+            "type": "number",
+            "description": "short, long: fewest characters; number: lowest value; checkboxes: fewest picks; scale: first point, 0 or 1 (default 1)"
+          },
+          "min_label": {
+            "type": "string",
+            "description": "scale: words under the first point"
+          },
+          "move_before": {
+            "type": "string",
+            "description": "Move it in front of this question (id or exact title), or \"end\""
+          },
+          "name": {
+            "type": "string",
+            "description": "hidden: the link parameter that fills it (a letter, then letters, digits, _ . or -, up to 40), such as utm_source; empty for its id. Never put personal details in links"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "choice, checkboxes, dropdown: the answers to pick from"
+          },
+          "other": {
+            "type": "boolean",
+            "description": "choice, checkboxes: also offer \"Other\" with a box for their own answer"
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "Hint shown in an empty answer box"
+          },
+          "question": {
+            "type": "string",
+            "description": "Question id or exact title"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "grid: the rows, each answered with one column"
+          },
+          "show_if": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "is",
+                  "is_not",
+                  "contains",
+                  "not_contains",
+                  "answered",
+                  "empty",
+                  "gt",
+                  "lt"
+                ],
+                "description": "is (the default with a value), is_not, contains, not_contains, answered (the default without a value), empty, gt (more than), lt (less than)"
+              },
+              "question": {
+                "type": "string",
+                "description": "Id or exact title of an earlier question"
+              },
+              "value": {
+                "type": "string",
+                "description": "The text of an option of a choice question, or the text, number, date (YYYY-MM-DD) or time (HH:MM) to compare with"
+              }
+            },
+            "description": "Replaces the conditions that show this question; {} shows it always"
+          },
+          "shuffle": {
+            "type": "boolean",
+            "description": "choice, checkboxes, dropdown: show the options in a random order"
+          },
+          "title": {
+            "type": "string",
+            "description": "New title"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "short",
+              "long",
+              "choice",
+              "checkboxes",
+              "dropdown",
+              "scale",
+              "rating",
+              "grid",
+              "date",
+              "time",
+              "number",
+              "email",
+              "phone",
+              "url",
+              "file",
+              "hidden",
+              "section",
+              "text"
+            ],
+            "description": "short: one line of text; long: a paragraph; choice: pick one; checkboxes: pick any; dropdown: pick one from a menu; scale: a linear scale such as 1 to 5; rating: stars; grid: one choice per row; date; time; number; email; phone; url: a link; file: people upload files (on Pro and Team when plans apply; see accept, max_files, max_size); hidden: never shown, filled from the form's link (?name=value, such as utm_source) or its default; section: starts a new page with this heading; text: a heading and description with nothing to answer"
+          }
+        },
+        "required": [
+          "form_id",
+          "question"
+        ]
+      }
+    },
+    {
+      "name": "update_kanban_card",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "add_checklist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "card": {
+            "type": "string",
+            "description": "Card id or exact title"
+          },
+          "check": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Checklist items (text or id) to tick"
+          },
+          "description": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "due": {
+            "type": "string",
+            "description": "YYYY-MM-DD or YYYY-MM-DDTHH:MM, or empty to clear"
+          },
+          "kanban_id": {
+            "type": "string",
+            "description": "Kanban board id or its Hitet link"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Replaces the labels"
+          },
+          "list": {
+            "type": "string",
+            "description": "Move to this list (title or id)"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Replaces the people on the card: \"me\", usernames or names"
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "top",
+              "bottom"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "YYYY-MM-DD, or empty to clear"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "kanban_id"
+        ]
+      }
+    }
+  ]
+}
