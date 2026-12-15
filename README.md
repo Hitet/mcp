@@ -10,7 +10,7 @@ Hitet hosts the server. This repository contains the connection guide, tool refe
 https://hitet.com/mcp
 ```
 
-[Connect your client](docs/setup.md) · [All 19 tools](#tool-reference) · [JSON input schemas](reference/tools.json) · [Troubleshooting](docs/setup.md#troubleshooting)
+[Connect your client](docs/setup.md) · [80 practical examples](https://github.com/Hitet/mcp-examples) · [All 19 tools](#tool-reference) · [JSON input schemas](reference/tools.json) · [Troubleshooting](docs/setup.md#troubleshooting)
 
 ## Quick start
 
