@@ -1,65 +1,84 @@
-# Create and expand mind maps
+# Mind maps
 
-[Hitet MCP](../README.md) · [Connection guide](setup.md) · [Argument conventions](../README.md#using-the-json-examples)
+[Overview](../README.md) · [Tool reference](tools.md) · [Object properties](../reference/types.md)
 
-A standalone map has addressable topics. An outline drawn with `create_board` lives on a whiteboard. Use the standalone format if you plan to add branches later.
+Start with a central topic and indent child bullets by two spaces per level. For an exact branch, read the outline and pass the topic ID as parent. An outline on a whiteboard belongs to that board.
 
-[create_mindmap](#create_mindmap) · [add_to_mindmap](#add_to_mindmap)
+## Career roadmap for product analytics
 
-## create_mindmap
+> Create a standalone Hitet mind map titled "Career roadmap for product analytics". Use these branches: Core skills (SQL joins, Cohort analysis); Portfolio (Retention case study, Experiment review); Interviews (Explain assumptions, Present trade-offs). Add a separate Review branch with the question “Which portfolio artifact demonstrates both SQL and communication?”
 
-**Turn an outline into a mind map**
+Check for four first-level branches. "Experiment review" should belong under "Portfolio". Leave the review question open until you have evidence.
 
-> Map the newsletter launch with Content and Distribution branches. Put Email and RSS under Distribution. Grow the map to the right.
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/career/career-roadmap-for-product-analytics.md)
 
-```json
-{
-  "outline": "Newsletter launch\n- Content\n- Distribution\n  - Email\n  - RSS",
-  "layout": "right"
-}
-```
-
-The first line becomes the central topic and default file name. Use a dash and space per item, with two extra spaces per nesting level. The result includes a map link. The default `map` layout spreads branches to both sides.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `layout` | No | `map`, `right`, `left`, `down` | map: branches on both sides (default); right, left or down |
-| `outline` | Yes | string | — |
-| `title` | No | string | Defaults to the central topic |
-| `workspace_id` | No | string | Defaults to the personal workspace |
-
-</details>
-
-## add_to_mindmap
-
-**Expand a specific branch**
-
-> Under Email, add a welcome sequence with two messages and a separate deliverability check.
+[create_file](tools.md#create_file)
 
 ```json
 {
-  "mindmap_id": "MINDMAP_ID",
-  "under": "Email",
-  "outline": "- Welcome sequence\n  - Confirm subscription\n  - Send first issue\n- Check deliverability"
+  "kind": "mindmap",
+  "title": "Career roadmap for product analytics",
+  "content": "Career roadmap for product analytics\n- Core skills\n  - SQL joins\n  - Cohort analysis\n- Portfolio\n  - Retention case study\n  - Experiment review\n- Interviews\n  - Explain assumptions\n  - Present trade-offs",
+  "operations": [
+    {
+      "op": "update",
+      "id": "file",
+      "props": {
+        "layout": "down"
+      }
+    }
+  ]
 }
 ```
 
-Here the existing parent supplies the root. Omit `under` to add top-level topics. When several branches have the same label, use the topic ID from `get_file`.
+[edit_file](tools.md#edit_file)
 
-<details>
-<summary>Input fields and accepted values</summary>
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Review\n  Which portfolio artifact demonstrates both SQL and communication?"
+      }
+    }
+  ]
+}
+```
 
-Required fields apply within their parent object. `[]` denotes each array item.
+## Expand a research branch by topic ID
 
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `mindmap_id` | Yes | string | Mind map id or its Hitet link |
-| `outline` | Yes | string | One topic per line; indent two spaces per level |
-| `under` | No | string | Topic id or exact text; defaults to the central topic |
+> Read the research map. Locate Mobile under Signup, then add Keyboard and Autofill beneath that exact topic.
 
-</details>
+When Mobile occurs twice, verify the parent in the outline. Replace TOPIC_ID with the selected node ID.
+
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/workflows/expand-a-research-branch-by-topic-id.md)
+
+[get_file](tools.md#get_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "detail": "full"
+}
+```
+
+[edit_file](tools.md#edit_file)
+
+```json
+{
+  "id": "MINDMAP_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "outline",
+      "props": {
+        "text": "Keyboard\nAutofill"
+      },
+      "parent": "TOPIC_ID"
+    }
+  ]
+}
+```

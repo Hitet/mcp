@@ -1,166 +1,131 @@
-# Kanban boards, cards and checklists
+# Kanban boards
 
-[Hitet MCP](../README.md) · [Connection guide](setup.md) · [Argument conventions](../README.md#using-the-json-examples)
+[Overview](../README.md) · [Tool reference](tools.md) · [Object properties](../reference/types.md)
 
-Use a Kanban file for work that changes status. The examples below follow a single issue from planning to publication. Replace the sample dates before scheduling work.
+Adding your own lists replaces the three starter lists during creation. Use a list key as the card parent. On an existing board, address checklist items individually to preserve other entries and assignments.
 
-[create_kanban](#create_kanban) · [add_kanban_cards](#add_kanban_cards) · [update_kanban_card](#update_kanban_card)
+## Job application tracker
 
-## create_kanban
+> Create "Job application tracker" in Hitet with lists Saved → Applied → Interview. Put both tasks in Saved with their own checklists. Product analyst at Example Studio: Check time-zone overlap, Tailor portfolio link. Growth analyst at Sample Labs: Review role scope, Prepare cohort example. Add this rule to the first card: Move a role to Applied only after receiving submission confirmation.
 
-**Create a publishing pipeline**
+Both cards should still be in Saved. Move a role to Applied only after receiving submission confirmation.
 
-> Make a Kanban board for the first issue. Add a writing task to Backlog, then empty Review and Published lists.
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/career/job-application-tracker.md)
+
+[create_file](tools.md#create_file)
 
 ```json
 {
-  "title": "Issue 01",
-  "lists": [
+  "kind": "kanban",
+  "title": "Job application tracker",
+  "operations": [
     {
-      "title": "Backlog",
-      "cards": [
-        {
-          "title": "Write introduction",
-          "checklist": [
-            "Draft opening",
-            "Verify quotes"
-          ]
-        }
-      ]
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Saved"
+      },
+      "key": "list0"
     },
     {
-      "title": "Review"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Applied"
+      },
+      "key": "list1"
     },
     {
-      "title": "Published"
+      "op": "add",
+      "type": "list",
+      "props": {
+        "title": "Interview"
+      },
+      "key": "list2"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Product analyst at Example Studio",
+        "description": "Move a role to Applied only after receiving submission confirmation.",
+        "checklist": [
+          {
+            "text": "Check time-zone overlap"
+          },
+          {
+            "text": "Tailor portfolio link"
+          }
+        ]
+      },
+      "parent": "list0"
+    },
+    {
+      "op": "add",
+      "type": "card",
+      "props": {
+        "title": "Growth analyst at Sample Labs",
+        "checklist": [
+          {
+            "text": "Review role scope"
+          },
+          {
+            "text": "Prepare cohort example"
+          }
+        ]
+      },
+      "parent": "list0"
     }
   ]
 }
 ```
 
-The result includes a Kanban link. Without `lists`, Hitet creates To do, In progress and Done. Each nested card belongs to its enclosing list.
+## Move a task without losing assignments
 
-<details>
-<summary>Input fields and accepted values</summary>
+> Read the launch board. Move the selected card to the top of Review, check Test links and add a new Verify translations item. Preserve current owners and labels.
 
-Required fields apply within their parent object. `[]` denotes each array item.
+Use a card ID when titles repeat. Omit members and labels to preserve them. Moving a card does not by itself mark it done.
 
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `lists` | No | array of object | — |
-| `lists[].cards` | No | array of object | — |
-| `lists[].cards[].checklist` | No | array of string | — |
-| `lists[].cards[].description` | No | string | — |
-| `lists[].cards[].done` | No | boolean | — |
-| `lists[].cards[].due` | No | string | YYYY-MM-DD or YYYY-MM-DDTHH:MM |
-| `lists[].cards[].labels` | No | array of string | Label names (new names make new labels) or colours: green, yellow, orange, red, purple, blue, sky, lime, pink, gray |
-| `lists[].cards[].members` | No | array of string | "me", or usernames or names of people who can open the board |
-| `lists[].cards[].start` | No | string | YYYY-MM-DD |
-| `lists[].cards[].title` | Yes | string | — |
-| `lists[].title` | Yes | string | — |
-| `title` | Yes | string | — |
-| `workspace_id` | No | string | Defaults to the personal workspace |
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/workflows/move-a-task-without-losing-assignments.md)
 
-</details>
-
-## add_kanban_cards
-
-**Add and assign tasks**
-
-> Add a final proof to Review, assign it to me and set a January 14 deadline. Put a reader survey in Backlog.
+[get_file](tools.md#get_file)
 
 ```json
 {
-  "kanban_id": "KANBAN_ID",
-  "cards": [
+  "id": "KANBAN_ID",
+  "detail": "full"
+}
+```
+
+[edit_file](tools.md#edit_file)
+
+```json
+{
+  "id": "KANBAN_ID",
+  "operations": [
     {
-      "title": "Final proof",
-      "list": "Review",
-      "members": [
-        "me"
-      ],
-      "due": "2027-01-14",
-      "labels": [
-        "Editorial"
-      ],
-      "checklist": [
-        "Check links",
-        "Read on mobile"
-      ]
+      "op": "move",
+      "id": "CARD_ID",
+      "parent": "REVIEW_LIST_ID",
+      "place": {
+        "side": "first"
+      }
     },
     {
-      "title": "Reader survey",
-      "list": "Backlog"
+      "op": "update",
+      "id": "TEST_LINKS_ITEM_ID",
+      "props": {
+        "done": true
+      }
+    },
+    {
+      "op": "add",
+      "type": "checklist_item",
+      "props": {
+        "text": "Verify translations"
+      },
+      "parent": "CARD_ID"
     }
   ]
 }
 ```
-
-A missing list name creates a list, so check spelling. Omitting `list` uses the first one. New label names also create labels. Assign only people who can open this board.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `cards` | Yes | array of object | — |
-| `cards[].checklist` | No | array of string | — |
-| `cards[].description` | No | string | — |
-| `cards[].done` | No | boolean | — |
-| `cards[].due` | No | string | YYYY-MM-DD or YYYY-MM-DDTHH:MM |
-| `cards[].labels` | No | array of string | Label names (new names make new labels) or colours: green, yellow, orange, red, purple, blue, sky, lime, pink, gray |
-| `cards[].list` | No | string | List title or id; defaults to the first list |
-| `cards[].members` | No | array of string | "me", or usernames or names of people who can open the board |
-| `cards[].start` | No | string | YYYY-MM-DD |
-| `cards[].title` | Yes | string | — |
-| `kanban_id` | Yes | string | Kanban board id or its Hitet link |
-
-</details>
-
-## update_kanban_card
-
-**Move a card and record completion**
-
-> Move Final proof to the top of Published, check both review items and mark the card done.
-
-```json
-{
-  "kanban_id": "KANBAN_ID",
-  "card": "Final proof",
-  "list": "Published",
-  "position": "top",
-  "check": [
-    "Check links",
-    "Read on mobile"
-  ],
-  "done": true
-}
-```
-
-Moving and marking done are separate fields. Use `add_checklist` for new items and `check` for completed ones. Supplied `members` and `labels` replace the entire corresponding lists. Clear either with `[]`, or clear dates and description with an empty string. Use `archived` only when you intend to change archive status.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `add_checklist` | No | array of string | — |
-| `archived` | No | boolean | — |
-| `card` | Yes | string | Card id or exact title |
-| `check` | No | array of string | Checklist items (text or id) to tick |
-| `description` | No | string | — |
-| `done` | No | boolean | — |
-| `due` | No | string | YYYY-MM-DD or YYYY-MM-DDTHH:MM, or empty to clear |
-| `kanban_id` | Yes | string | Kanban board id or its Hitet link |
-| `labels` | No | array of string | Replaces the labels |
-| `list` | No | string | Move to this list (title or id) |
-| `members` | No | array of string | Replaces the people on the card: "me", usernames or names |
-| `position` | No | `top`, `bottom` | — |
-| `start` | No | string | YYYY-MM-DD, or empty to clear |
-| `title` | No | string | — |
-
-</details>

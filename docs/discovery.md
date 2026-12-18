@@ -1,57 +1,18 @@
-# Find workspaces and read Hitet files
+# Finding files and object types
 
-[Hitet MCP](../README.md) · [Connection guide](setup.md) · [Argument conventions](../README.md#using-the-json-examples)
+[Overview](../README.md) · [Tool reference](tools.md) · [Object properties](../reference/types.md)
 
-Start with the workspace when creating a file. For an existing file, start with a link or search. A workspace ID selects a destination for new files. It cannot stand in for a file ID.
+Use list_files with view recent, favorites, archived or trash. Set kind to bundle for multi-page files. Read the selected page by its own ID. Follow next_cursor on long results. Use discover before adding unfamiliar objects.
 
-[list_workspaces](#list_workspaces) · [list_recent](#list_recent) · [search](#search) · [get_file](#get_file)
+## Find a missing project plan
 
-## list_workspaces
+> Search my Hitet docs for launch plan. If nothing matches, try just launch. Show matches and ask me to choose before opening one.
 
-**Choose where to save new files**
+Run the second search only if necessary. Check the file title and matching passage. Archived files are excluded.
 
-> List the Hitet workspaces where I can create files. Show the names and IDs without creating anything.
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/workspace/find-a-missing-project-plan.md)
 
-```json
-{}
-```
-
-Use the returned personal, organization or team workspace ID as `workspace_id` on a create call. Omitting it saves to your personal workspace. If two teams have similar names, confirm the ID first.
-
-No arguments are required.
-
-## list_recent
-
-**Resume recent work**
-
-> Show the five Hitet docs I opened or changed most recently.
-
-```json
-{
-  "kind": "doc",
-  "limit": 5
-}
-```
-
-This follows your recent activity. Remove `kind` to look across all five file types. Pass the selected result to `get_file` to inspect the contents.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `kind` | No | `board`, `doc`, `mindmap`, `kanban`, `form` | — |
-| `limit` | No | number | — |
-
-</details>
-
-## search
-
-**Search titles and file contents**
-
-> Find docs that mention both launch and plan. Show the matching passages.
+[search](tools.md#search)
 
 ```json
 {
@@ -60,41 +21,46 @@ Required fields apply within their parent object. `[]` denotes each array item.
 }
 ```
 
-All query words must match. Word beginnings count, so “plan” can match “planning”. Matches include context from the title or body. Archived and trashed files are excluded. If results are sparse, remove a word or the type filter.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `kind` | No | `board`, `doc`, `mindmap`, `kanban`, `form` | — |
-| `query` | Yes | string | — |
-
-</details>
-
-## get_file
-
-**Read a file by link or ID**
-
-> Read the launch plan at this Hitet link and list unresolved decisions. Leave the file unchanged.
+[search](tools.md#search)
 
 ```json
 {
-  "id": "DOC_ID"
+  "query": "launch",
+  "kind": "doc"
 }
 ```
 
-Docs return Markdown. Boards expose objects, geometry and connectors. Mind maps give an outline and topic IDs. Kanban returns lists and card IDs. Forms expose questions, settings, connections, response count and the public link when available. Use `get_form_responses` for submitted answers.
+[get_file](tools.md#get_file)
 
-<details>
-<summary>Input fields and accepted values</summary>
+```json
+{
+  "id": "DOC_ID",
+  "detail": "full"
+}
+```
 
-Required fields apply within their parent object. `[]` denotes each array item.
+## Inspect an earlier revision
 
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `id` | Yes | string | File id or its Hitet link |
+> List the board history and read the version I select without restoring it.
 
-</details>
+Use a version ID from the list. Compare with the current file before deciding whether to restore.
+
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/editor/history.md)
+
+[versions](tools.md#versions)
+
+```json
+{
+  "id": "BOARD_ID"
+}
+```
+
+[versions](tools.md#versions)
+
+```json
+{
+  "id": "BOARD_ID",
+  "action": "read",
+  "version_id": "VERSION_ID"
+}
+```

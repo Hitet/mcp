@@ -4,9 +4,13 @@
 
 Use the hosted endpoint `https://hitet.com/mcp`. Your client handles the connection and sign-in. Opening the endpoint in a browser alone does not test MCP. If Hitet is already connected, skip to verification.
 
+## Authentication
+
+Use OAuth for interactive access. For clients without browser sign-in, create a personal agent token under Account settings → Agents. Store it in the client's secret manager and send it as `Authorization: Bearer <token>`. Prefer read-only access for inspection. Revoke unused tokens in Agents. Refresh discovery after upgrades.
+
 ## ChatGPT
 
-Open Apps in Settings and look for Hitet. If your account supports custom MCP apps, you can also use the app creation flow in developer mode. Enter **Hitet** and the remote URL, finish sign-in and enable the app in your conversation. Workspace administrators may restrict custom apps or write actions.
+In Plugins, choose + → Add custom MCP server. Enter Hitet and the HTTPS endpoint, choose OAuth, review permissions and create the plugin. Sign in and review discovered tools. Older clients may show Settings → Apps → Create. Workspace policies can restrict creation and write access.
 
 [OpenAI guide to custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
@@ -40,7 +44,7 @@ Merge the following entry into your MCP configuration, for example `.cursor/mcp.
 }
 ```
 
-[Cursor MCP configuration](https://cursor.com/docs/context/mcp)
+[Cursor MCP configuration](https://hitet.com/guides/ai-agents-mcp)
 
 ## VS Code
 
@@ -70,7 +74,7 @@ url = "https://hitet.com/mcp"
 
 If authentication is required, run `codex mcp login hitet` and follow the browser prompt. Check registration with `codex mcp list`.
 
-[Codex MCP configuration](https://developers.openai.com/codex/mcp/)
+[Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
 ## Verify the connection
 
@@ -83,9 +87,9 @@ If authentication is required, run `codex mcp login hitet` and follow the browse
 | Symptom | What to check |
 | --- | --- |
 | No Hitet tools appear | Verify the full URL including `/mcp`, enable the server in this session and refresh the tool list. Check whether the client supports remote HTTP servers and interactive login. |
-| Login succeeds but files are missing | Confirm the signed-in account. Try a known file link with [get_file](discovery.md#get_file). Search omits archived and trashed files. |
+| Login succeeds but files are missing | Confirm the signed-in account. Try a known file link with [get_file](tools.md#get_file). Search omits archived and trashed files. |
 | Reads work but changes fail | Check file edit permissions, client tool approvals and organization policies. A public survey link alone does not grant access to answers. |
-| A file appeared in the wrong workspace | Check the ID returned by [list_workspaces](discovery.md#list_workspaces) and include it as `workspace_id` when creating a team file. |
+| A file appeared in the wrong workspace | Check the ID returned by [list_workspaces](tools.md#list_workspaces) and include it as `workspace_id` when creating a team file. |
 | A write timed out | Inspect recent files or read the target before retrying. A previous call may already have created a file, appended text or copied responses. |
 | A tool rejects an argument | Compare against the current server tool list. Check exact field names, nested IDs and enum values. |
 

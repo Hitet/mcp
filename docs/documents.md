@@ -1,62 +1,80 @@
-# Write Hitet docs with Markdown
+# Documents and pages
 
-[Hitet MCP](../README.md) · [Connection guide](setup.md) · [Argument conventions](../README.md#using-the-json-examples)
+[Overview](../README.md) · [Tool reference](tools.md) · [Object properties](../reference/types.md)
 
-Use a doc for decisions, meeting notes and specifications. Read the latest version before appending to a shared file. These tools create and append content. They do not offer line-by-line editing.
+Use content for initial Markdown. Append with markdown or edit individual blocks by ID. For existing text, supply the revision returned by get_file. Use page_of to keep a related document beside a board.
 
-[create_doc](#create_doc) · [append_to_doc](#append_to_doc)
+## Product requirements document
 
-## create_doc
+> Write a Hitet doc called "Product requirements document". Goal: Help new editors publish a first page without a tutorial. Context: A blank editor hides the first useful action. Approach: Offer an editable sample and a blank starting point. Out of scope: Changing the billing funnel. End with these two unchecked review items: A new account can publish and remove a sample without touching another project. Compare first publication and seven-day return rates separately.
 
-**Create a project brief**
+Confirm the document treats “Changing the billing funnel” as outside the scope. Leave both review items unchecked until verified.
 
-> Create a Hitet doc called Editorial launch with a goal and two unchecked launch tasks.
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/product/product-requirements-document.md)
 
-```json
-{
-  "title": "Editorial launch",
-  "markdown": "## Goal\nPublish the first issue on Friday.\n\n## Launch checklist\n- [ ] Proofread the issue\n- [ ] Test the signup link"
-}
-```
-
-Hitet converts Markdown into editable content and returns a link. Headings, lists, checklists, block quotes, fenced code blocks, tables and dividers are supported. Omit `markdown` to start empty.
-
-<details>
-<summary>Input fields and accepted values</summary>
-
-Required fields apply within their parent object. `[]` denotes each array item.
-
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `markdown` | No | string | — |
-| `title` | Yes | string | — |
-| `workspace_id` | No | string | Defaults to the personal workspace |
-
-</details>
-
-## append_to_doc
-
-**Append a decision log**
-
-> Add the decision to use a single reviewer to the end of Editorial launch, with a reason.
+[create_file](tools.md#create_file)
 
 ```json
 {
-  "doc_id": "DOC_ID",
-  "markdown": "## Decision — Review policy\n\nUse one reviewer for the pilot. A second review would delay Friday’s issue."
+  "kind": "doc",
+  "title": "Product requirements document",
+  "content": "## Goal\nHelp new editors publish a first page without a tutorial.\n\n## Context\nA blank editor hides the first useful action.\n\n## Approach\nOffer an editable sample and a blank starting point.\n\n## Out of scope\nChanging the billing funnel"
 }
 ```
 
-The new blocks follow the current content. If a request times out, read the end of the doc before retrying. Repeating an append can duplicate the section.
+[edit_file](tools.md#edit_file)
 
-<details>
-<summary>Input fields and accepted values</summary>
+```json
+{
+  "id": "DOC_ID",
+  "operations": [
+    {
+      "op": "add",
+      "type": "markdown",
+      "props": {
+        "text": "## Review\n- [ ] A new account can publish and remove a sample without touching another project.\n- [ ] Compare first publication and seven-day return rates separately."
+      }
+    }
+  ]
+}
+```
 
-Required fields apply within their parent object. `[]` denotes each array item.
+## Add project notes as a tab
 
-| Field | Required | Type or choices | Notes |
-| --- | --- | --- | --- |
-| `doc_id` | Yes | string | Doc id or its Hitet link |
-| `markdown` | Yes | string | — |
+> Add a notes page to the selected project and put it first.
 
-</details>
+Read the parent after creation. Replace both page IDs and include every other page before ordering. Stop if the list changed.
+
+[Full recipe](https://github.com/Hitet/mcp-examples/blob/main/editor/pages.md)
+
+[create_file](tools.md#create_file)
+
+```json
+{
+  "kind": "doc",
+  "title": "Project notes",
+  "page_of": "PROJECT_ID",
+  "content": "## Decisions\n\n## Open questions"
+}
+```
+
+[get_file](tools.md#get_file)
+
+```json
+{
+  "id": "PROJECT_ID"
+}
+```
+
+[manage_file](tools.md#manage_file)
+
+```json
+{
+  "id": "PROJECT_ID",
+  "action": "order_pages",
+  "pages": [
+    "NOTES_ID",
+    "ORIGINAL_PAGE_ID"
+  ]
+}
+```
