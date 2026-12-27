@@ -1,5 +1,7 @@
 # Hitet MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/hitet-com-cc69399a/badge.svg)](https://www.tensorblock.co/mcp/servers/hitet-com-cc69399a)
+
 Connect Claude, ChatGPT, Cursor, VS Code or Codex to [Hitet](https://hitet.com/). Build editable diagrams and clickable HTML prototypes, write docs, organize mind maps and Kanban boards, and collect feedback with forms.
 
 Hitet hosts the server. This repository contains connection instructions and reference material. No local installation is needed.
